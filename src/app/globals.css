@@ -1,26 +1,195 @@
-@import "tailwindcss";
+/* ═══════════════════════════════════════════════════════════════
+   globals.css  —  Archana Portfolio Design System
+   ═══════════════════════════════════════════════════════════════ */
 
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700&display=swap');
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── DESIGN TOKENS ──────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:     #0a0a08;
+  --bg2:    #111110;
+  --cream:  #f0ece0;
+  --accent: #D4A853;
+
+  /* ✅ readable muted text */
+  --muted:  rgba(240,236,224,0.45);
+
+  --border: rgba(240,236,224,0.08);
+
+  /* Typography */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-serif:   'DM Serif Display', serif;
+  --font-sans:    'Bricolage Grotesque', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── BASE ───────────────────────────────────────────────────── */
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── FILM GRAIN NOISE OVERLAY ───────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* ── SCROLLBAR ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 2px;
+}
+
+/* ── SELECTION ──────────────────────────────────────────────── */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ── PROJECT CARD BACKGROUND VARIANTS ──────────────────────── */
+.project-bg--one {
+  background: linear-gradient(135deg, #1c1c1a 0%, #2a2a24 100%);
+}
+.project-bg--two {
+  background: linear-gradient(135deg, #141418 0%, #1e1e28 100%);
+}
+.project-bg--three {
+  background: linear-gradient(135deg, #181814 0%, #28221a 100%);
+}
+
+/* ── MARQUEE ANIMATIONS ─────────────────────────────────────── */
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* ── HERO ANIMATIONS ────────────────────────────────────────── */
+@keyframes arrowBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    box-shadow: 0 0 6px var(--accent);
+  }
+  50% {
+    box-shadow: 0 0 14px var(--accent), 0 0 28px rgba(212, 168, 83, 0.35);
+  }
+}
+
+/* ── FLOATING PILL ANIMATION (FloatingPills component) ──────── */
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translateY(0px) scale(0.95); }
+  10%  { opacity: 1; transform: translateY(-8px) scale(1); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.9); }
+}
+
+/* ── WAVY WORD ANIMATION ────────────────────────────────────── */
+@keyframes waveChar {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── CURSOR RING TRANSITION ─────────────────────────────────── */
+@keyframes cursorExpand {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to   { transform: translate(-50%, -50%) scale(1.5); }
+}
+
+/* ── UTILITY CLASSES ────────────────────────────────────────── */
+
+/* Section horizontal padding — consistent across all sections */
+.section-px {
+  padding-left:  clamp(24px, 4vw, 48px);
+  padding-right: clamp(24px, 4vw, 48px);
+}
+
+/* Visually hidden (accessible) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Overflow clip for GSAP slide-up reveals */
+.clip-text {
+  overflow: hidden;
+  line-height: 0.88;
+}
+
+/* ── RESPONSIVE NAV HIDE ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nav-desktop-links {
+    display: none;
+  }
+}
+
+/* ── ABOUT SECTION GRID RESPONSIVE ─────────────────────────── */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
+  }
+}
+
+/* ── WORK SECTION GRID RESPONSIVE ──────────────────────────── */
+@media (max-width: 768px) {
+  .work-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .work-grid [data-featured='true'] {
+    grid-column: span 1 !important;
+    aspect-ratio: 4/3 !important;
+  }
+}
+
+/* ── CONTACT SOCIALS RESPONSIVE ─────────────────────────────── */
+@media (max-width: 480px) {
+  .contact-socials {
+    gap: 20px !important;
+  }
 }
